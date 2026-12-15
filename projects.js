@@ -16,6 +16,15 @@
 */
 window.HUB_PROJECTS = [
   {
+    title: 'Connect 2027 concept reveal',
+    description:
+      'A scroll-driven concept page for Gorgias Connect 2027. A glass Gorgias symbol melts into each city landmark, then back.',
+    href: 'connect-reveal/',
+    image: 'thumbs/connect-reveal.png',
+    kind: 'Exploration',
+    date: '2026-12-15',
+  },
+  {
     title: 'AI Agent intent routing',
     description:
       'An onboarding illustration. AI Agent reads each ticket, finds the intent, then replies or hands it to the team.',
