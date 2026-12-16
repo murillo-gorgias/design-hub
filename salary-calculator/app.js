@@ -99,7 +99,7 @@ function renderEmpty(filled) {
   out.innerHTML = `
     <div class="panel empty">
       <img src="assets/flower-ink.svg" alt="">
-      <div class="kicker"><span class="ast">&#10035;</span>Start here</div>
+      <div class="kicker"><span class="ast" aria-hidden="true"></span>Start here</div>
       <h3>Pick a role and a location to see the offer</h3>
       <p>You'll get three pay options, each with cash, equity and benefits, plus a 4-year view and pay steps.</p>
       <ul class="checklist">
@@ -115,7 +115,7 @@ function summary(r) {
     <section class="panel summary">
       <div class="summary-head">
         <div>
-          <div class="kicker"><span class="ast">&#10035;</span>Offer summary · Option ${o.n}</div>
+          <div class="kicker"><span class="ast" aria-hidden="true"></span>Offer summary · Option ${o.n}</div>
           <h2>${esc(r.level.name)} ${esc(s.family)}</h2>
           <ul class="meta">
             <li>${esc(s.fn)}</li><li>${esc(s.track)}</li><li>${esc(r.level.code)}</li>
@@ -373,7 +373,7 @@ $('#scenario-cards').innerHTML = scenarioCurrent + scenarioRole('A', 'var(--sel-
 
 /* ---------- Reference ---------- */
 function refShell(id, title, text, inner) {
-  document.getElementById(id).innerHTML = `<div class="tool-intro"><div><div class="kicker"><span class="ast">&#10035;</span>Reference</div><h2>${title}</h2><p>${text}</p></div></div>${inner}`;
+  document.getElementById(id).innerHTML = `<div class="tool-intro"><div><div class="kicker"><span class="ast" aria-hidden="true"></span>Reference</div><h2>${title}</h2><p>${text}</p></div></div>${inner}`;
 }
 const table = (heads, rows, numCols = []) => `<div class="rtable-wrap"><table class="rtable"><thead><tr>${heads.map((h, i) => `<th class="${numCols.includes(i) ? 'num' : ''}">${h}</th>`).join('')}</tr></thead>
   <tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${numCols.includes(i) ? 'num' : ''}${c === '—' ? ' dim' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;

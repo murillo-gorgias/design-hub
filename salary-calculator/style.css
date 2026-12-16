@@ -27,7 +27,8 @@ button { font: inherit; cursor: pointer; }
 
 /* Labels */
 .kicker { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
-.kicker .ast { color: var(--mute); margin-right: 6px; }
+.kicker .ast { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); margin-right: 10px; vertical-align: 1px; }
+.internal-pill .ast { margin-right: 2px; }
 
 /* Sample-data strip */
 .sample-strip { background: var(--ink); color: #C0BBB5; text-align: center; padding: 7px 0; font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
