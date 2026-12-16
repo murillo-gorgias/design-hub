@@ -16,6 +16,15 @@
 */
 window.HUB_PROJECTS = [
   {
+    title: 'Salary calculator',
+    description:
+      'A redesign mock of the internal salary calculator: pay, equity and benefits per role. All numbers are made up.',
+    href: 'salary-calculator/',
+    image: 'thumbs/salary-calculator.png',
+    kind: 'Prototype',
+    date: '2026-12-16',
+  },
+  {
     title: 'Connect 2027 concept reveal',
     description:
       'A scroll-driven concept page for Gorgias Connect 2027. A glass Gorgias symbol melts into each city landmark, then back.',

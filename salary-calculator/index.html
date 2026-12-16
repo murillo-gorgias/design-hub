@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salary calculator · design mock</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sample-strip"><b>Design mock</b> · All figures are made-up sample numbers, not real pay data</div>
+
+<div class="wrap">
+  <header class="top">
+    <img src="assets/primary-logo-black.svg" alt="Gorgias">
+    <span class="internal-pill kicker"><span class="ast">&#10035;</span>Internal · Gorgias team members only</span>
+  </header>
+
+  <section class="intro" aria-labelledby="page-title">
+    <div>
+      <div class="kicker"><span class="ast">&#10035;</span>Total Rewards · 2026</div>
+      <h1 id="page-title">Salary calculator</h1>
+      <p class="lede">See the pay, equity and benefits for every full-time role at Gorgias, by location and start date.</p>
+    </div>
+    <details class="philosophy">
+      <summary>
+        <div class="kicker">How we set pay</div>
+        <p class="ph-line">We aim for at least the 60th percentile of the market for most roles, and the 90th for tech and AI roles.</p>
+        <span class="ph-toggle"><span class="closed">Read our pay philosophy</span><span class="opened">Hide</span></span>
+      </summary>
+      <div class="ph-body">
+        <p>Our pay is competitive, based on the market, and fair. We review it at least once a year, and more often for fast-growing, competitive roles and job families.</p>
+        <p>We build our pay models from several trusted salary and rewards data sources.</p>
+        <p>This calculator is part of that transparency. Our salaries are also public on <a href="#">gorgiassalarycalculator.lovable.app</a>. New hires choose between three options that trade more cash for more equity.</p>
+      </div>
+      <img class="flower" src="assets/flower-ink.svg" alt="">
+    </details>
+  </section>
+
+  <nav class="tabs" aria-label="Calculator sections">
+    <div class="tab-group primary">
+      <button class="tab active" data-view="calculator">Calculator</button>
+      <button class="tab" data-view="compare">Role comparison</button>
+      <button class="tab" data-view="scenarios">Pay scenarios</button>
+    </div>
+    <div class="tab-group secondary">
+      <span class="kicker">Reference</span>
+      <button class="tab" data-view="ref-market">Market data</button>
+      <button class="tab" data-view="ref-fx">FX rates</button>
+      <button class="tab" data-view="ref-factors">Factors &amp; premiums</button>
+      <button class="tab" data-view="ref-levels">Levels</button>
+      <button class="tab" data-view="ref-equity">Equity multipliers</button>
+      <button class="tab" data-view="ref-resources">Resources</button>
+    </div>
+  </nav>
+
+  <!-- ============ CALCULATOR ============ -->
+  <main class="view active" id="view-calculator">
+    <div class="calc">
+      <aside class="panel sidebar" aria-label="Role details">
+        <h2>Role details</h2>
+        <p class="hint">Fill in all seven fields to see the offer.</p>
+        <div class="fieldset">
+          <div class="kicker">The role</div>
+          <div class="field"><label for="f-function">Function</label><select class="select" id="f-function"></select></div>
+          <div class="field"><label for="f-family">Job family</label><select class="select" id="f-family"></select></div>
+          <div class="field"><label for="f-track">Track</label><select class="select" id="f-track"></select></div>
+          <div class="field"><label for="f-level">Level</label><select class="select" id="f-level"></select></div>
+        </div>
+        <div class="fieldset">
+          <div class="kicker">Location and start</div>
+          <div class="field"><label for="f-country">Country</label><select class="select" id="f-country"></select></div>
+          <div class="field"><label for="f-location">Location</label><select class="select" id="f-location"></select></div>
+          <div class="field"><label for="f-start">Start date</label><select class="select" id="f-start"></select></div>
+        </div>
+        <div class="sidebar-foot">
+          <button class="text-btn" id="reset">Clear all</button>
+          <span class="kicker" id="progress" style="font-size:11px"></span>
+        </div>
+      </aside>
+
+      <div id="calc-out"></div>
+    </div>
+  </main>
+
+  <!-- ============ ROLE COMPARISON ============ -->
+  <section class="view" id="view-compare">
+    <div class="tool-intro">
+      <div>
+        <div class="kicker"><span class="ast">&#10035;</span>Tools</div>
+        <h2>Role comparison</h2>
+        <p>Compare market pay and fully loaded cost for two roles. Differences are in USD, at the FX rate for budgeting.</p>
+      </div>
+      <button class="btn ghost" onclick="window.print()">Export PDF</button>
+    </div>
+    <div class="cols two" id="compare-cards"></div>
+    <div id="compare-out"></div>
+  </section>
+
+  <!-- ============ PAY SCENARIOS ============ -->
+  <section class="view" id="view-scenarios">
+    <div class="tool-intro">
+      <div>
+        <div class="kicker"><span class="ast">&#10035;</span>Tools</div>
+        <h2>Pay scenarios</h2>
+        <p>Compare an employee's actual pay with the calculator rate for their role and pay step, and with up to two other roles. Differences are in USD, at the FX rate for budgeting.</p>
+      </div>
+      <button class="btn ghost" onclick="window.print()">Export PDF</button>
+    </div>
+    <div class="cols three" id="scenario-cards"></div>
+    <div class="empty-inline">Enter the current pay and role, or pick a role for scenario A or B. Each column appears in the comparison as soon as its details are complete.</div>
+  </section>
+
+  <!-- ============ REFERENCE ============ -->
+  <section class="view" id="view-ref-market"></section>
+  <section class="view" id="view-ref-fx"></section>
+  <section class="view" id="view-ref-factors"></section>
+  <section class="view" id="view-ref-levels"></section>
+  <section class="view" id="view-ref-equity"></section>
+  <section class="view" id="view-ref-resources"></section>
+
+  <footer class="page-foot">
+    <span class="kicker"><span class="ast">&#10035;</span>Questions about your pay? Ask Total Rewards</span>
+    <img src="assets/primary-logo-black.svg" alt="Gorgias">
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
