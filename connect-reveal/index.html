@@ -2259,17 +2259,18 @@ void main() {
   if (!PALS) return;
   const { SETS, V2, show } = PALS;
   const STORE = 'connect-reveal-v3-palette';
+  const LOCKED = 'ultramarine';
 
   const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } })();
   const hashPick = new URLSearchParams(location.hash.slice(1)).get('pal');
   const copyOf = (set) => ({ glass: [...set.glass], ground: set.ground, ink: [...set.ink], split: set.split, vivid: set.vivid, saturation: 1, base: set.id, edited: false });
   const state = {
-    active: hashPick || saved.active || SETS[0].id,
+    active: LOCKED || hashPick || saved.active || SETS[0].id,
     custom: saved.custom || copyOf(SETS[0]),
     hidden: false,
-    lastSet: (SETS.find((x) => x.id === (hashPick || saved.active)) || SETS[0]).id,
+    lastSet: (SETS.find((x) => x.id === (LOCKED || hashPick || saved.active)) || SETS[0]).id,
   };
-  const persist = () => { try { localStorage.setItem(STORE, JSON.stringify({ active: state.active, custom: state.custom })); } catch { /* private mode */ } };
+  const persist = () => { if (LOCKED) return; try { localStorage.setItem(STORE, JSON.stringify({ active: state.active, custom: state.custom })); } catch { /* private mode */ } };
 
   const el = (tag, attrs = {}, kids = []) => {
     const node = document.createElement(tag);
@@ -2322,6 +2323,7 @@ void main() {
   ]);
   panel.append(rail, name, drawer);
   document.body.append(panel);
+  if (LOCKED) panel.style.display = 'none';
 
   const setById = (id) => (id === 'v2' ? V2 : SETS.find((s) => s.id === id));
   function syncDrawer() {
@@ -2383,7 +2385,7 @@ void main() {
   }
 
   addEventListener('keydown', (event) => {
-    if (event.target.closest && event.target.closest('input, textarea') || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (LOCKED || event.target.closest && event.target.closest('input, textarea') || event.metaKey || event.ctrlKey || event.altKey) return;
     if (/^[0-9]$/.test(event.key) && Number(event.key) < buttons.length) pick(buttons[Number(event.key)].dataset.id, false);
     else if (event.key === 'h' || event.key === 'H') { state.hidden = !state.hidden; panel.classList.toggle('away', state.hidden); }
     else if (event.key === 'Escape') drawer.toggleAttribute('hidden', true);
